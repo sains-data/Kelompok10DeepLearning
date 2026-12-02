@@ -1,0 +1,46 @@
+# Rencana eksperimen tim 10: Diagnosis sumbatan pompa dari getaran dan suara
+# Label: Desain: tingkat jepitan klem selang (operator) + PWM
+# Perangkat (12-11-2026): hanya satu MPU6050 (di kipas): dipindah ke pompa
+# selama sesi; data imu=k = getaran pompa
+tim: 10
+judul: Diagnosis sumbatan pompa dari getaran dan suara
+pembimbing: Christyan Tamaro Nadeak
+pilar: Mesin dan energi
+seed: 1010
+ulangan: 4
+ulangan_blok: 2
+durasi_kondisi_detik: 20
+imu_dipasang: pompa
+persiapan:
+  - 'Pindahkan MPU6050 dari dudukan kipas ke badan pompa (dobel tape/selotip), kabel I2C jangan tertarik'
+penutup:
+  - 'Kembalikan MPU6050 ke dudukan kipas'
+jeda_detik: 2
+rekam:
+  audio:
+    aktif: true
+    sample_rate: 16000
+  kamera:
+    aktif: false
+faktor:
+  pompa:
+    - 150
+    - 200
+    - 255
+  sumbatan:
+    jenis: manual
+    taraf:
+      - 0%
+      - 50%
+      - 90%
+    instruksi: 'Jepit selang dengan klem: tertutup {taraf}'
+metode:
+  jenis_tugas: Klasifikasi 3 kelas
+  masukan_model: Getaran pompa + log-mel suara, jendela 1 s
+  metrik_utama: F1-makro
+  jalur:
+    - CNN
+    - RNN
+    - Transformer
+    - AE
+  pembanding_non_dl: Fitur statistik + FFT (RMS, puncak, kurtosis, energi pita) + Random Forest
