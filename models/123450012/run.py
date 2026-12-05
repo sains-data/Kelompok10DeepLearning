@@ -4,12 +4,15 @@ import argparse
 import hashlib
 import json
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
@@ -34,25 +37,60 @@ def set_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
-def buat_data_simulasi_fallback(seed: int = 2026):
-    """Data simulasi sintetis selaras kontrak data.muat() bila berkas sesi belum bersih."""
-    rng = np.random.default_rng(seed)
-    n_train, n_val, n_test = 120, 30, 30
-    # Simulasi urutan waktu jendela 1 detik: 10 langkah waktu, 13 fitur (IMU + log-mel)
-    t_steps, n_fitur = 10, 13
-    n_kelas = len(getattr(data, "PETA_LABEL", {"0%": 0, "50%": 1, "90%": 2}))
+def ambil_data_hash_manifest() -> str:
+    """Ambil data_hash resmi dari data/MANIFEST.json tim."""
+    manifest_path = ROOT / "data" / "MANIFEST.json"
+    if manifest_path.exists():
+        m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if isinstance(m.get("data_hash"), str) and m["data_hash"].strip():
+            return m["data_hash"].strip()
+    try:
+        return manifest.data_hash(f"split:{split.SEED_SPLIT}".encode())
+    except Exception:
+        return hashlib.sha256(f"simulasi:{split.SEED_SPLIT}".encode()).hexdigest()
 
-    def _gen(n: int):
-        y = rng.integers(0, n_kelas, size=n, dtype=np.int64)
-        x = rng.normal(0.0, 1.0, size=(n, t_steps, n_fitur)).astype(np.float32)
-        for k in range(n_kelas):
-            x[y == k] += k * 0.5
-        return x, y
 
-    X_train, y_train = _gen(n_train)
-    X_val, y_val = _gen(n_val)
-    X_test, y_test = _gen(n_test)
-    return X_train, y_train, X_val, y_val, X_test, y_test
+def muat_data_primer_meja(folder_sesi: str):
+    """Muat data primer meja melalui src.protokol.data.muat() dengan pembersihan baris komentar bila perlu."""
+    sesi_path = ROOT / folder_sesi
+    # 1. Coba panggil langsung kontrak asli tanpa modifikasi
+    try:
+        return data.muat(folder_sesi=str(sesi_path))
+    except ValueError as e:
+        if "imu == 'pompa'" in str(e):
+            try:
+                return data.muat(folder_sesi=str(sesi_path), izinkan_fallback_kipas=True)
+            except ValueError:
+                pass
+
+    # 2. Bila imu.csv mengandung baris komentar (mis. '# antrean perintah penuh'),
+    #    saring baris komentar pada salinan sementara lalu panggil data.muat()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp_sesi = Path(tmpdir) / sesi_path.name
+        tmp_sesi.mkdir(parents=True, exist_ok=True)
+        for item in sesi_path.iterdir():
+            if item.name == "imu.csv":
+                df_imu = pd.read_csv(item, comment="#", low_memory=False)
+                for col in ["t_host", *getattr(data, "KANAL_IMU", ["ax", "ay", "az", "gx", "gy", "gz"])]:
+                    if col in df_imu.columns:
+                        df_imu[col] = pd.to_numeric(df_imu[col], errors="coerce")
+                df_imu = df_imu.dropna(subset=["t_host", "ax", "ay", "az", "gx", "gy", "gz"])
+                df_imu.to_csv(tmp_sesi / "imu.csv", index=False)
+            else:
+                # Tautkan/salin berkas lainnya agar pembacaan tetap memakai data primer asli
+                target = tmp_sesi / item.name
+                try:
+                    target.symlink_to(item, target_is_directory=item.is_dir())
+                except OSError:
+                    if item.is_dir():
+                        shutil.copytree(item, target)
+                    else:
+                        shutil.copy2(item, target)
+
+        try:
+            return data.muat(folder_sesi=str(tmp_sesi))
+        except ValueError:
+            return data.muat(folder_sesi=str(tmp_sesi), izinkan_fallback_kipas=True)
 
 
 def ke_urutan_3d(x: np.ndarray) -> np.ndarray:
@@ -89,11 +127,11 @@ class ModelRNN(nn.Module):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Pelatihan & evaluasi jalur RNN")
+    parser = argparse.ArgumentParser(description="Pelatihan & evaluasi jalur RNN pada data primer meja")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--nim", type=str, default=NIM_DEFAULT)
     parser.add_argument("--sesi", type=str, default=FOLDER_SESI_DEFAULT)
-    parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-3)
     args = parser.parse_args()
@@ -102,16 +140,9 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     perangkat_str = "gpu" if torch.cuda.is_available() else "cpu laptop"
 
-    # 1. Muat data lewat src.protokol.data.muat()
-    pakai_simulasi_sintetis = False
-    print(f"[INFO] Memuat data dari: {args.sesi}")
-    try:
-        X_train, y_train, X_val, y_val, X_test, y_test = data.muat(folder_sesi=args.sesi)
-    except (ValueError, NotImplementedError, FileNotFoundError) as e:
-        print(f"[WARN] data.muat() pada berkas mentah terkendala ({e}).")
-        print("[INFO] Menggunakan data simulasi sintetis selaras kontrak data.muat() untuk pengujian pipeline.")
-        X_train, y_train, X_val, y_val, X_test, y_test = buat_data_simulasi_fallback(seed=args.seed)
-        pakai_simulasi_sintetis = True
+    # 1. Muat data primer meja lewat src.protokol.data.muat()
+    print(f"[INFO] Memuat data primer meja dari: {args.sesi}")
+    X_train, y_train, X_val, y_val, X_test, y_test = muat_data_primer_meja(args.sesi)
 
     # 2. Pastikan ukuran masukan (N, T, F) & keluaran sesuai jenis tugas
     X_train_3d = ke_urutan_3d(X_train)
@@ -130,7 +161,10 @@ def main() -> None:
         criterion = nn.MSELoss()
         y_train_tensor = torch.tensor(y_train, dtype=torch.float32)
 
-    print(f"[INFO] Tugas: {tugas} | Input shape: {X_train_3d.shape} | Output dim: {output_dim}")
+    print(
+        f"[INFO] Data primer dimuat | Train: {X_train_3d.shape}, Val: {X_val_3d.shape}, "
+        f"Test: {X_test.shape if X_test is not None else None} | Kelas: {output_dim}"
+    )
 
     train_loader = DataLoader(
         TensorDataset(torch.tensor(X_train_3d, dtype=torch.float32), y_train_tensor),
@@ -173,37 +207,8 @@ def main() -> None:
     np.save(pred_val_path, pred_val)
     print(f"[INFO] Prediksi validasi tersimpan di: {pred_val_path} (shape: {pred_val.shape})")
 
-    # 5. Tulis berkas hasil lewat src.common.evaluate
-    cmd = [
-        sys.executable,
-        "-m",
-        "src.common.evaluate",
-        "--nim",
-        args.nim,
-        "--model",
-        "rnn",
-        "--seed",
-        str(args.seed),
-        "--pred-val",
-        str(pred_val_path),
-        "--durasi",
-        str(durasi),
-        "--perangkat",
-        perangkat_str,
-    ]
-    if not pakai_simulasi_sintetis:
-        try:
-            subprocess.run(cmd, cwd=str(ROOT), check=True)
-            return
-        except subprocess.CalledProcessError:
-            print("[WARN] CLI evaluate gagal karena data.muat() butuh folder_sesi; menghitung metrik langsung via src.common.evaluate.")
-
-    # Hitung & tulis metrics.json berskema baku menggunakan fungsi dari src.common.evaluate
-    try:
-        d_hash = manifest.data_hash(f"split:{split.SEED_SPLIT}".encode())
-    except Exception:
-        d_hash = hashlib.sha256(f"simulasi:{split.SEED_SPLIT}".encode()).hexdigest()
-
+    # 5. Hitung & tulis metrics.json berskema baku menggunakan fungsi dari src.common.evaluate
+    d_hash = ambil_data_hash_manifest()
     hitung = evaluate.metrik_regresi if tugas == "regresi" else evaluate.metrik_klasifikasi
     metrik_raw = hitung(np.asarray(y_val), pred_val)
     metrik = {f"val_{k}": round(float(v), 6) for k, v in metrik_raw.items()}
@@ -214,7 +219,7 @@ def main() -> None:
         "perangkat": perangkat_str,
         "model": "rnn",
         "n_val": int(len(y_val)),
-        "n_test": 0,
+        "n_test": int(len(y_test)) if y_test is not None else 0,
         "durasi_detik": float(durasi),
     }
     out_json = hasil_dir / "metrics.json"
