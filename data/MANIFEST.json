@@ -1,5 +1,21 @@
 {
-  "sumber": "https://… (tautan dataset dari kartu Kasus tim di Workbench)",
-  "berkas": ["data/latih.csv"],
-  "catatan": "Isi pada Sprint 0: versi/tanggal unduh, jumlah baris, dan perubahan (bila ada). Berkas data sendiri tidak di-commit."
+  "sesi": "sesi-20261117-074827",
+  "tim": 10,
+  "judul": "Diagnosis sumbatan pompa dari getaran dan suara",
+  "data_hash": "f40b6c7f0092a8efdc5439405c12b4f588adec8ac0ed70ccc937f10491e16aae",
+  "sumber_manifest": "data/sesi-20261117-074827/manifest.json",
+  "berkas_tabular": [
+    "label.csv",
+    "daya.csv",
+    "imu.csv",
+    "aktuator.csv",
+    "audio_index.csv",
+    "digital.csv",
+    "lingkungan.csv"
+  ],
+  "penyimpanan_media": {
+    "audio": "data/sesi-20261117-074827/audio (simpan/rujuk di penyimpanan tim; tidak di-commit ke git)",
+    "citra": "penyimpanan tim (tidak di-commit ke git)"
+  },
+  "catatan": "Gunakan data_hash yang sama di seluruh anggota tim untuk memverifikasi sesi ini."
 }
