@@ -2,7 +2,7 @@
   "sesi": "sesi-20261117-074827",
   "tim": 10,
   "judul": "Diagnosis sumbatan pompa dari getaran dan suara",
-  "data_hash": "f40b6c7f0092a8efdc5439405c12b4f588adec8ac0ed70ccc937f10491e16aae",
+  "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
   "sumber_manifest": "data/sesi-20261117-074827/manifest.json",
   "berkas_tabular": [
     "label.csv",
@@ -17,5 +17,5 @@
     "audio": "data/sesi-20261117-074827/audio (simpan/rujuk di penyimpanan tim; tidak di-commit ke git)",
     "citra": "penyimpanan tim (tidak di-commit ke git)"
   },
-  "catatan": "Gunakan data_hash yang sama di seluruh anggota tim untuk memverifikasi sesi ini."
+  "catatan": "Gunakan data_hash yang sama (18927fddda9a8aadcdd2422a792f3dd7) di seluruh anggota tim untuk memverifikasi sesi ini."
 }
