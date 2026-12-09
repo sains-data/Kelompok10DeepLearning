@@ -1,0 +1,6 @@
+=== Pembanding Non-DL (Random Forest + Statistik & FFT) ===
+Waktu mulai : 2026-12-09 22:30:57
+Folder sesi : data\sesi-20261117-074827
+Split / Seed: S1 / 2026 (n_estimators=200, final=False)
+Ukuran data : train=434, val=373, test_holdout=365, n_fitur=72
+[S1 | seed=2026] Random Forest acc=0.4987, F1-makro=0.3956 | durasi=6.17s -> results\baseline\metrics.json
