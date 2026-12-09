@@ -1,79 +1,76 @@
-# Catatan Eksperimen Jalur RNN (`BiGRU`) — Sprint 2
+# Catatan Diagnostik & Eksperimen Jalur RNN (`BiGRU`) ? Sprint 2
 
 * **NIM / Anggota:** 123450012
-* **Jalur Model:** `rnn` (2-layer Bidirectional GRU + LayerNorm + Dropout `0.35`, fitur sekuensial 20 langkah × 50 ms)
-* **Sesi Dataset:** `sesi-20261117-074827` (`data_hash`: `f40b6c7f0092a8efdc5439405c12b4f588adec8ac0ed70ccc937f10491e16aae`)
-* **Metrik Utama:** F1-makro (*macro-F1*) — tanpa menyentuh `X_test` / flag `--final`
+* **Jalur Model:** `rnn` (2-layer Bidirectional GRU + LayerNorm + Dropout `0.35`, fitur sekuensial 20 langkah ? 50 ms)
+* **Sesi Dataset:** `sesi-20261117-074827` (`data_hash`: `18927fddda9a8aadcdd2422a792f3dd7`)
+* **Metrik Utama:** `macro-F1` (F1-makro) ? data uji (`--final`) **belum disentuh**
 
 ---
 
-## 1. Temuan Diagnostik & Keterbatasan Data Sprint 1
+## 1. Diagnostik Mutu Data & Modalitas Hilang (`models/123450012/diagnostik.py`)
 
-1. **Absennya Kanal Getaran Pompa (`imu == 'pompa'`):**
-   Pemeriksaan langsung pada `data/sesi-20261117-074827/imu.csv` membuktikan bahwa dari **705.698 baris** data IMU, **100% berlabel `imu == 'k'` (sensor kipas)** dan **0 baris berlabel `imu == 'pompa'`**. Dengan demikian, sinyal getaran pada sesi ini tidak merekam getaran bodi pompa secara langsung.
-2. **Pembersihan Baris Kotor pada `imu.csv`:**
-   Ditemukan baris komentar teks `# antrean perintah penuh` di dalam kolom numerik `imu.csv` yang menyebabkan kegagalan konversi `float32` pada skrip bawaan. Pipeline telah dibersihkan dengan konversi numerik paksa (`errors='coerce'`) sebelum resampling jendela 1 detik.
-3. **Batas Data:**
-   Sesuai aturan Sprint 2, tidak dilakukan pengambilan data ulang. Eksperimen ablation membuktikan dampak absennya sensor getaran pompa secara kuantitatif.
+Sesuai catatan pembimbing untuk status tim **L3**, dilakukan pemeriksaan kuantitatif langsung terhadap data Sprint 1 tanpa pengambilan data ulang:
+
+1. **Hilangnya Kanal Getaran Pompa (`imu == 'pompa'`):**
+   Dari **705.698 baris** pada `imu.csv`, kanal `pompa` berjumlah **0 baris (hilang 100%)** dan seluruh rekaman berlabel `imu == 'k'` (sensor kipas). Dengan demikian, informasi getaran langsung dari bodi pompa tidak terekam pada sesi ini.
+2. **Mutu Rekaman & Baris Kotor:**
+   Ditemukan **2 baris komentar non-numerik** (`# antrean perintah penuh`) di dalam `imu.csv` dan jeda antar-blok hingga `17,499 detik` pada laju cuplik efektif `500,0 Hz`. Seluruh `42/42` berkas audio WAV tersedia utuh.
+3. **Bukti Sidik Blok (*Block Fingerprinting*):**
+   Ketika klasifikasi dilakukan untuk menebak **ID Blok** di dalam kelas sumbatan yang **sama**, model membedakan blok-blok berbeda dengan F1-makro mendekati `1,00`:
+   * Kelas sumbatan `0%` (2 blok berbeda): F1-makro tebak ID Blok = **`0.9607`** (`Acc = 0.9612`)
+   * Kelas sumbatan `50%` (2 blok berbeda): F1-makro tebak ID Blok = **`0.9779`** (`Acc = 0.9780`)
+   * Kelas sumbatan `90%` (2 blok berbeda): F1-makro tebak ID Blok = **`0.9729`** (`Acc = 0.9731`)
+4. **Uji Geser Label & Acak Label (`S0` Dalam-Blok vs `S1` Lintas-Ulangan-Blok):**
+   * Pada **`S0` (dalam-blok)**: Label asli menghasilkan F1-makro `0.8864`, label **diacak per blok** tetap menghasilkan **`0.9165`**, dan label **digeser 30 detik** tetap menghasilkan **`0.8568`**. Ini membuktikan bahwa F1 tinggi Sprint 1 merupakan ilusi akibat kebocoran antar-jendela bertetangga dan penghafalan sidik blok.
+   * Pada **`S1` (lintas-ulangan-blok)**: Evaluasi jujur tanpa irisan blok menurunkan fitur getaran kipas (`X1`) ke `0.3965` (mendekati acak `0.3333`) karena kanal pompa kosong.
 
 ---
 
-## 2. Ablation 1 — Deteksi Kebocoran Sidik Blok (`S0` vs `S1`, Modalitas `X0`, Seed `42`)
+## 2. Ablation 1 ? Deteksi Kebocoran Sidik Blok pada Jalur RNN (`S0` vs `S1`, `X0`, Seed `42`)
 
-Skema `S0` mencampur jendela 1 detik dari blok dan ulangan yang sama ke dalam latih dan validasi, sedangkan `S1` memisahkan validasi secara lintas-ulangan-blok (`ulangan_blok == 1` untuk latih, `ulangan_blok == 2` untuk validasi, serta menahan `blok == 3` sebagai *hold-out*).
-
-| Skema Split | Deskripsi | F1-makro RNN (`BiGRU`) | Akurasi RNN | F1-makro Pembanding Non-DL (`1-NN`) | Selisih (RNN − Non-DL) |
+| Skema Split | Deskripsi | F1-makro RNN (`BiGRU`) | Akurasi RNN | F1-makro Pembanding Non-DL (`1-NN`) | Selisih (RNN ? Non-DL) |
 |---|---|---:|---:|---:|---:|
 | **`S0`** | Validasi dalam-blok (acak per jendela 1 dtk) | `0.9512` | `0.9512` | `0.8046` | `+0.1466` |
 | **`S1`** | Validasi lintas-blok (tanpa irisan ulangan/blok) | `0.3871` | `0.5026` | `0.3749` | `+0.0122` |
 
-**Analisis Ablation 1:**
-Skor tinggi `0.9512` pada `S0` terbukti merupakan **kebocoran sidik blok** (*block fingerprinting*): model menghafal karakteristik latar tiap blok rekaman karena jendela bertetangga masuk ke latih dan validasi sekaligus. Saat diuji secara jujur lintas-blok (`S1`), skor `X0` anjlok sebesar `-0.5641` F1-makro hingga mendekati tebakan acak 3 kelas (`0.3333`).
-
 ---
 
-## 3. Ablation 2 — Kontribusi Modalitas Sensor pada Split Lintas-Blok `S1` (Seed `42`)
+## 3. Ablation 2 ? Kontribusi Modalitas Sensor pada Protokol `S1` (Seed `42`)
 
-Untuk mengetahui penyebab turunnya skor pada `S1`, dilakukan uji ablasi sensor dengan mengevaluasi gabungan sensor (`X0`), getaran 6 kanal saja (`X1`), dan spektrum suara Log-Mel 16 pita saja (`X2`).
-
-| Kode Modalitas | Fitur Masukan | F1-makro RNN (`BiGRU`) | Akurasi RNN | F1-makro Non-DL (`1-NN`) | Selisih (RNN − Non-DL) |
+| Kode Modalitas | Fitur Masukan | F1-makro RNN (`BiGRU`) | Akurasi RNN | F1-makro Non-DL (`1-NN`) | Selisih (RNN ? Non-DL) |
 |---|---|---:|---:|---:|---:|
 | **`X0`** | Getaran 6 kanal + Suara Log-Mel | `0.3871` | `0.5026` | `0.3749` | `+0.0122` |
 | **`X1`** | Getaran 6 kanal saja (`imu == 'k'`) | `0.3607` | `0.4684` | `0.3081` | `+0.0526` |
 | **`X2`** | Suara saja (16 pita Log-Mel, 16 kHz) | **`0.6615`** | **`0.6658`** | `0.4965` | **`+0.1650`** |
 
-**Analisis Ablation 2:**
-* **Getaran saja (`X1`) gagal generalisasi lintas-blok (`0.3607`):** Konsisten dengan temuan diagnostik bagian 1, `imu.csv` hanya merekam sensor kipas (`'k'`), sehingga tidak memuat informasi sumbatan pompa dan justru menjadi *noise* lintas-blok.
-* **Gabungan (`X0`) terganggu kanal kipas (`0.3871`):** Menggabungkan kanal kipas yang *noisy* ke dalam jaringan RNN membuat model *overfit* pada variasi kipas antar-blok.
-* **Suara saja (`X2`) menjadi sinyal utama (`0.6615`):** Begitu kanal getaran kipas dinolkan, fitur sekuensial akustik 16 pita Log-Mel mampu membedakan tingkat sumbatan `0%`, `50%`, dan `90%` secara lintas-blok dengan F1-makro `0.6615` (unggul `+0.1650` di atas baseline Non-DL `0.4965`).
+**Temuan Utama:**
+Getaran saja (`X1`) gagal generalisasi lintas-blok (`0.3607`) karena `imu.csv` tidak memiliki sensor pompa (`0` baris). Ketika kanal kipas yang *noisy* dinolkan, representasi sekuensial akustik 16 pita Log-Mel (`X2`) pada `BiGRU` mampu menangkap dinamika sumbatan lintas-blok dengan F1-makro **`0.6615`** (mengungguli `1-NN` sebesar `+0.1650`).
 
 ---
 
-## 4. Ablation 3 (Opsional) — Pengaruh Filter Daya Pompa pada `S1` (Seed `42`)
+## 4. Ablation 3 ? Pengaruh Filter Daya Pompa pada `S1` (Seed `42`)
 
 | Kode Daya | Cakupan Data | F1-makro RNN (`S1 \| X0`) | Akurasi RNN | F1-makro Non-DL (`1-NN`) |
 |---|---|---:|---:|---:|
 | **`D0`** | Semua level daya (`150`, `200`, `255`) | `0.3871` | `0.5026` | `0.3749` |
 | **`D1`** | Hanya daya tinggi (`pompa == 255`) | `0.3640` | `0.5113` | `0.3335` |
 
-Pemfilteran hanya pada daya tinggi (`D1`) mengurangi ukuran sampel latih menjadi sepertiganya tanpa menghilangkan *noise* dari kanal IMU kipas, sehingga `D0` (seluruh variasi daya) tetap dipertahankan agar model mengenali sumbatan di berbagai kecepatan pompa.
-
 ---
 
 ## 5. Evaluasi Multi-Seed Konfigurasi Terbaik (`S1 | X2 | D0`)
 
-Karena konfigurasi **`S1 | X2 | D0`** (BiGRU sekuensial berbasis spektrum suara Log-Mel pada validasi lintas-blok) terbukti jauh di atas tebakan acak (`0.3333`), dilakukan evaluasi ulang menggunakan 3 *random seed* berbeda (`1`, `2`, `3`):
+Karena konfigurasi **`S1 | X2 | D0`** jauh melampaui tebakan acak (`0.3333`) pada validasi lintas-blok, dilakukan evaluasi pada 3 *seed* (`1`, `2`, `3`):
 
 | Seed | F1-makro Validasi | Akurasi Validasi | Durasi Latih |
 |---:|---:|---:|---:|
 | `1` | `0.7135` | `0.7158` | 57.0 dtk |
 | `2` | `0.7032` | `0.7053` | 50.0 dtk |
 | `3` | `0.6921` | `0.6921` | 46.8 dtk |
-| **Rata-rata ± SD** | **`0.7029 ± 0.0107`** | **`0.7044 ± 0.0119`** | **51.3 dtk** |
+| **Rata-rata ? SD** | **`0.7029 ? 0.0107`** | **`0.7044 ? 0.0119`** | **51.3 dtk** |
 
 ---
 
-## 6. Keputusan Desain & Rencana Menuju Sprint 3
+## 6. Batas Data & Rencana Menuju Sprint 3
 
-1. **Keputusan untuk Sprint 3:** Gunakan representasi sekuensial **suara Log-Mel (`X2`)** sebagai modalitas utama pada evaluasi lintas-blok (`S1`) apabila data uji Sprint 3 memakai sesi tanpa IMU pompa, atau lakukan *gating* / penyeimbangan cabang jika sesi baru memiliki kanal `imu == 'pompa'` yang valid.
-2. **Perbaikan Arsitektur dari Sprint 1:** Penggantian ringkasan statistik datar menjadi sekuens 20 langkah × 50 ms dengan **2-layer BiGRU + LayerNorm + Dropout (0.35) + AdamW + CosineAnnealingLR** memberikan stabilitas tinggi antar-seed (simpangan baku F1-makro hanya `0.0107`) dan selesai dalam < 1 menit di CPU laptop.
+* **Batas Data Sprint 1:** Data sesi `sesi-20261117-074827` tidak menyediakan sinyal getaran pompa (`imu == 'pompa'` = 0), sehingga diagnosis sumbatan hanya dapat bertumpu pada sinyal akustik (`X2`) dengan batas F1 lintas-blok sekitar `0.70`.
+* **Keputusan Sprint 3:** Mempertahankan protokol evaluasi lintas-blok `S1`, menggunakan fitur sekuensial audio Log-Mel (`X2`) sebagai tulang punggung utama, dan hanya mengaktifkan cabang IMU apabila dataset uji Sprint 3 memiliki kanal `imu == 'pompa'` yang valid.
