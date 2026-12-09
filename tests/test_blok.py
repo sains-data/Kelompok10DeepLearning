@@ -1,12 +1,17 @@
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 import wave
 import numpy as np
 import pandas as pd
 import pytest
 
-from src.protokol.data import cek_anti_irisan_blok, muat
+AKAR = Path(__file__).resolve().parents[1]
+if str(AKAR) not in sys.path:
+    sys.path.insert(0, str(AKAR))
+
+from src.protokol.data import cek_anti_irisan_blok, muat  # noqa: E402
 
 
 def _tulis_wav_sintetis(path_wav: Path, sample_rate: int = 48000, durasi_detik: float = 20.0) -> None:
@@ -71,6 +76,16 @@ def test_cek_anti_irisan_blok_aman():
 def test_cek_anti_irisan_blok_bocor_memicu_error():
     with pytest.raises(ValueError, match="Kebocoran blok terdeteksi"):
         cek_anti_irisan_blok(["blok_1_ub_1", "blok_2_ub_1"], ["blok_2_ub_1", "blok_3_ub_2"])
+
+
+def test_split_s1_lintas_ulangan_blok_tanpa_irisan():
+    satuan = np.array(["b1_ub1", "b2_ub1", "b1_ub2", "b2_ub2", "b3_ub1"])
+    mask_test = np.array([False, False, False, False, True])
+    mask_train = np.array([True, True, False, False, False])
+    mask_val = np.array([False, False, True, True, False])
+
+    cek_anti_irisan_blok(satuan[mask_train], satuan[mask_val])
+    cek_anti_irisan_blok(satuan[mask_train | mask_val], satuan[mask_test])
 
 
 def test_muat_sesi_simulasi_tanpa_irisan_blok(tmp_path: Path, monkeypatch):

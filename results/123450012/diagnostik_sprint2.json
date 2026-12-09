@@ -1,0 +1,23 @@
+{
+  "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
+  "mutu_modalitas": {
+    "n_pompa": 0,
+    "n_kipas": 705698,
+    "n_baris_kotor": 2,
+    "fs_imu_efektif": 499.98,
+    "n_wav_ada": 42
+  },
+  "sidik_blok": {
+    "0%": 0.9607,
+    "50%": 0.9779,
+    "90%": 0.9729
+  },
+  "uji_label_dan_split": {
+    "s0_asli": 0.8864,
+    "s0_label_acak_blok": 0.9165,
+    "s0_label_geser_30s": 0.8568,
+    "s1_x0_semua": 0.4051,
+    "s1_x1_imu_kipas": 0.3965,
+    "s1_x2_audio": 0.4018
+  }
+}
