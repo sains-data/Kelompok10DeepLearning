@@ -10,3 +10,6 @@ __pycache__/
 # prediksi boleh di-commit (kecil); checkpoint model tidak
 
 tim-10.md
+.cache/
+.cache_fitur/
+*.onnx

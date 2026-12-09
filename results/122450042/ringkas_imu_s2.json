@@ -1,0 +1,15 @@
+{
+  "split": "S1",
+  "modal": "imu",
+  "buang_dc": true,
+  "epoch": 30,
+  "lr": 0.001,
+  "batch": 32,
+  "seed": 2,
+  "val_macro_f1": 0.604175,
+  "durasi_detik": 4.37,
+  "latensi_ms_cpu_b1": 0.847,
+  "parameter": 9907,
+  "onnx_kb": null,
+  "onnx_galat": "OnnxExporterError: Module onnx is not installed!"
+}

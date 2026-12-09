@@ -1,11 +1,16 @@
-# AI_LOG — <Nama tim>
-
-Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, dan sejenisnya).
-Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
-melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah dari keluarannya.
-
-| Tanggal | Siapa (NIM) | Alat | Untuk apa | Apa yang diubah dari keluarannya |
-|---|---|---|---|---|
-| 2026-11-03 | 12345678 | Copilot | kerangka DataLoader | ganti normalisasi, tambah seed worker |
-| 2026-11-01 | 123450093 | ChatGPT / Codex | Panduan setup Python, diagnosis Git dan push, uji baseline contoh, serta tindak lanjut review PR #3 | Panduan disesuaikan dengan folder dan cabang pribadi. Fashion-MNIST diuji pada salinan terpisah; hasil diperiksa dari eksekusi lokal dan dibedakan dari hasil kasus pompa. Catatan dipindahkan mengikuti sprint/README.md dan review rekan. |
-| 2026-11-01 | 123450093 | ChatGPT / Codex | Penyusunan usulan judul dan ringkasan profil Galeri AKG | Klaim rekaman dan evaluasi ditulis sebagai rencana; hasil pompa ditandai belum tersedia dan petunjuk reproduksi sebagai target. Usulan tetap perlu disepakati tim. |
+────────────────────────────────────────
+Kolom: Siapa (NIM)
+Isi: 122450042
+────────────────────────────────────────
+Kolom: Alat
+Isi: Claude Code
+────────────────────────────────────────
+Kolom: Untuk apa
+Isi: Membaca data sesi meja 17 Nov, membuat pemotong jendela 1 detik dan CNN getaran/suara untuk jalur saya, menjalankan ablation, dan merapikan
+  run_all.py agar menjalankan semua jalur
+────────────────────────────────────────
+Kolom: Apa yang diubah dari keluarannya
+Isi: Pemuat data yang awalnya ditulis AI di src/protokol saya batalkan karena bertabrakan dengan PR Penjaga Data; saya putuskan jalur CNN
+  mengikuti split S1 tim dan pemotongnya dipindah ke folder saya sendiri. Dari hasil ablation saya memilih model getaran saja (F1 0,596 ± 0,018)
+  karena versi gabung dan suara lebih rendah, dan tetap membuang offset DC karena tanpa itu model menghafal blok (F1 0,159). Hasil run_all.py saya
+  cek ulang di reports/hasil_komparasi.md. Commit dan pull request saya buat sendiri.
