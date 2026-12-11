@@ -1,0 +1,19 @@
+{
+  "metrik": {
+    "val_acc": 0.426273,
+    "val_macro_f1": 0.412555
+  },
+  "eksperimen": {
+    "split": "S1",
+    "modalitas": "X0",
+    "daya": "D0",
+    "val_macro_f1_nondl_1nn": 0.38743
+  },
+  "seed": 2,
+  "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
+  "perangkat": "cpu laptop",
+  "model": "rnn",
+  "n_val": 373,
+  "n_test": 0,
+  "durasi_detik": 21.69
+}

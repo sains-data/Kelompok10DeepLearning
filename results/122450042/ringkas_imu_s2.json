@@ -2,14 +2,32 @@
   "split": "S1",
   "modal": "imu",
   "buang_dc": true,
-  "epoch": 30,
-  "lr": 0.001,
+  "epoch": 60,
+  "lr": 0.0003,
   "batch": 32,
+  "dropout": 0.3,
+  "wd": 0.0001,
   "seed": 2,
-  "val_macro_f1": 0.604175,
-  "durasi_detik": 4.37,
-  "latensi_ms_cpu_b1": 0.847,
+  "val_macro_f1": 0.604188,
+  "durasi_detik": 6.65,
+  "matriks_kebingungan_val": [
+    [
+      96,
+      62,
+      0
+    ],
+    [
+      49,
+      75,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "latensi_ms_cpu_b1": 0.795,
   "parameter": 9907,
-  "onnx_kb": null,
-  "onnx_galat": "OnnxExporterError: Module onnx is not installed!"
+  "onnx_kb": 40.0
 }

@@ -1,3 +1,10 @@
-numpy>=1.26
-torch>=2.2
-torchvision>=0.17
+# Versi dipatok sesuai laptop tempat hasil di reports/hasil_komparasi.md dibuat (Python 3.11)
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.4.2
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+onnx==1.23.2
+pytest==9.0.3

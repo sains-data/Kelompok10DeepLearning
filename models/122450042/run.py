@@ -107,11 +107,11 @@ def siapkan(s: dict, buang_dc: bool = True) -> dict[str, tuple[torch.Tensor, tor
             for k, i, m in zip(("latih", "val", "uji"), imu, mel)}
 
 
-def latih(model, imu, mel, y, seed, epoch, lr, batch):
+def latih(model, imu, mel, y, seed, epoch, lr, batch, wd=1e-4):
     g = torch.Generator().manual_seed(seed)
     yt = torch.from_numpy(y).long()
     bobot = torch.tensor(len(y) / (3 * np.bincount(y, minlength=3).clip(1)), dtype=torch.float32)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=wd)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epoch)
     loss_fn = nn.CrossEntropyLoss(weight=bobot)
     for _ in range(epoch):
@@ -135,6 +135,13 @@ def prediksi(model, imu, mel, kelas_latih: np.ndarray | None = None) -> np.ndarr
         topeng[torch.as_tensor(kelas_latih)] = 0.0
         logit = logit + topeng
     return logit.argmax(1).numpy()
+
+
+def matriks_kebingungan(y: np.ndarray, p: np.ndarray, k: int = 3) -> list[list[int]]:
+    """Baris = label benar (0 %, 50 %, 90 %), kolom = prediksi."""
+    m = np.zeros((k, k), dtype=int)
+    np.add.at(m, (y, p), 1)
+    return m.tolist()
 
 
 def ukur_ekspor(model, imu, mel, out: Path) -> dict:
@@ -163,9 +170,11 @@ def main() -> None:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--final", action="store_true", help="dilarang di Sprint 2 (PROTOKOL.md)")
     ap.add_argument("--modal", choices=["gabung", "imu", "audio"], default="imu")
-    ap.add_argument("--epoch", type=int, default=30)
-    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--epoch", type=int, default=60)
+    ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--dropout", type=float, default=0.3)
+    ap.add_argument("--wd", type=float, default=1e-4, help="weight decay AdamW")
     ap.add_argument("--dengan-dc", action="store_true", help="ablation: jangan buang rerata jendela IMU")
     ap.add_argument("--perangkat", default="cpu laptop")
     a = ap.parse_args()
@@ -176,7 +185,7 @@ def main() -> None:
     torch.set_num_threads(4)
     t0 = time.time()
     d = siapkan(data.muat_s1(), buang_dc=not a.dengan_dc)
-    model = latih(CNNPompa(a.modal), *d["latih"], a.seed, a.epoch, a.lr, a.batch)
+    model = latih(CNNPompa(a.modal, dropout=a.dropout), *d["latih"], a.seed, a.epoch, a.lr, a.batch, a.wd)
     y_val = d["val"][2]
     pred_val = prediksi(model, *d["val"][:2], kelas_latih=np.unique(d["latih"][2]))
     durasi = time.time() - t0
@@ -189,7 +198,7 @@ def main() -> None:
     hasil = {
         "metrik": {"val_acc": round(m["acc"], 6), "val_macro_f1": round(m["macro_f1"], 6)},
         "eksperimen": {"split": "S1", "modal": a.modal, "buang_dc": not a.dengan_dc,
-                       "epoch": a.epoch, "lr": a.lr, "batch": a.batch},
+                       "epoch": a.epoch, "lr": a.lr, "batch": a.batch, "dropout": a.dropout, "wd": a.wd},
         "seed": a.seed,
         "data_hash": manifest.get("data_hash", ""),
         "perangkat": a.perangkat,
@@ -200,7 +209,8 @@ def main() -> None:
     }
     (out / "metrics.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     ringkas = {**hasil["eksperimen"], "seed": a.seed, "val_macro_f1": hasil["metrik"]["val_macro_f1"],
-               "durasi_detik": hasil["durasi_detik"], **ukur_ekspor(model, *d["val"][:2], out)}
+               "durasi_detik": hasil["durasi_detik"], "matriks_kebingungan_val": matriks_kebingungan(y_val, pred_val),
+               **ukur_ekspor(model, *d["val"][:2], out)}
     (out / f"ringkas_{a.modal}_s{a.seed}.json").write_text(json.dumps(ringkas, indent=2) + "\n", encoding="utf-8")
     print(f"[S1 | {a.modal} | seed={a.seed}] CNN F1-makro={m['macro_f1']:.4f} (Acc={m['acc']:.4f}) "
           f"| durasi={durasi:.1f}s -> results/{NIM}/metrics.json")

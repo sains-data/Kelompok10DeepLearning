@@ -25,44 +25,73 @@ atau semua jalur dan seed sekaligus: `python run_all.py`.
 
 ## Alasan optimizer
 
-AdamW (lr 1e-3, weight decay 1e-4) dengan cosine annealing 30 epoch, batch 32. Data latih kecil
-(364 jendela dari 23 kondisi), jadi Adam konvergen cepat tanpa penyetelan lr yang panjang.
-Loss cross-entropy diberi bobot kelas karena data latih tidak seimbang (204 vs 160).
+AdamW (weight decay 1e-4) dengan cosine annealing, batch 32. Data latih kecil (364 jendela dari
+23 kondisi), dan Adam stabil tanpa penyetelan momentum. Loss cross-entropy diberi bobot kelas
+karena data latih tidak seimbang (204 vs 160).
 
 ## Regularisasi
 
-Dropout 0,3, weight decay 1e-4, dan BatchNorm. Model sengaja kecil (9,9 ribu parameter untuk IMU,
-33,6 ribu untuk gabung) karena jumlah kondisi latih sedikit.
+Dropout 0,3, weight decay 1e-4, dan BatchNorm. Model sengaja kecil (9.907 parameter untuk IMU)
+karena jumlah kondisi latih sedikit. Augmentasi belum dipakai.
 
-## Ablation (split S1, seed 1, F1-makro validasi)
+## Pencarian hyperparameter (Sprint 2)
 
-| Konfigurasi | val F1-makro | val acc | latensi CPU b=1 (ms) |
+`python models/122450042/eksperimen.py` mencoba 27 kombinasi lr {3e-4, 1e-3, 3e-3} × dropout
+{0; 0,3; 0,5} × epoch {15, 30, 60} pada seed 1 (tabel lengkap: `results/122450042/eksperimen.csv`,
+ringkas: `eksperimen.md`). F1 validasi berkisar 0,53–0,62 (median 0,58). Selisih antar-konfigurasi
+hampir sebesar variasi antar-seed, jadi tiga kandidat teratas diuji ulang dengan 3 seed:
+
+| lr | epoch | dropout | val F1 (3 seed) |
 |---|---|---|---|
-| **IMU, offset DC per jendela dibuang (bawaan)** | **0,575** | 0,582 | ≈ 1,0 |
-| IMU, offset DC tidak dibuang (`--dengan-dc`) | 0,159 | 0,174 | — |
-| Audio saja (`--modal audio`) | 0,366 | 0,560 | ≈ 1,2 |
-| Gabung IMU + audio (`--modal gabung`) | 0,398 | 0,571 | ≈ 1,7 |
+| 3e-4 | 60 | 0,3 | **0,606 ± 0,002** |
+| 3e-4 | 60 | 0,0 | 0,610 ± 0,012 |
+| 1e-3 | 30 | 0,3 | 0,596 ± 0,018 (konfigurasi Sprint 1) |
+
+Dipilih **lr 3e-4, 60 epoch, dropout 0,3**. Reratanya praktis sama dengan dropout 0, tetapi
+simpangan antar-seed paling kecil, dan dropout tetap dipertahankan sebagai regularisasi untuk data
+sekecil ini. Catatan jujur: pemilihan ini memakai data validasi yang sama dengan yang dilaporkan,
+jadi angka validasi sedikit optimistis. Penilaian yang bersih baru dari data uji (`--final`).
+
+## Ablation (Sprint 2, 3 seed, konfigurasi lr 1e-3 / 30 epoch)
+
+| Modal | Buang offset DC | val F1-makro | val acc |
+|---|---|---|---|
+| **getaran (IMU)** | ya | **0,596 ± 0,018** | 0,606 ± 0,023 |
+| gabung getaran + suara | ya | 0,416 ± 0,018 | 0,577 ± 0,005 |
+| suara saja | ya | 0,363 ± 0,005 | 0,558 ± 0,002 |
+| getaran (IMU) | tidak | 0,162 ± 0,014 | 0,177 ± 0,016 |
+| gabung | tidak | 0,258 ± 0,011 | 0,340 ± 0,016 |
+| suara saja | tidak | 0,369 ± 0,011 | 0,556 ± 0,002 |
 
 Temuan:
-- Tanpa membuang offset DC, model menghafal offset gravitasi atau posisi tempel sensor. Offset
-  itu berbeda per blok, dan karena blok = kelas, hasil validasinya terbalik (acc 0,17, jauh di bawah
-  tebakan acak 0,5 untuk dua kelas). Ini sejalan dengan diagnostik sidik blok Penjaga Data
-  (`models/123450012/catatan.md`).
-- Audio dan gabung condong ke satu kelas (F1 rendah walau acc sekitar 0,56). Getaran tanpa DC
-  paling tahan terhadap perbedaan antar-blok.
+- **Offset DC.** Tanpa membuangnya, CNN getaran menghafal offset gravitasi atau posisi tempel
+  sensor yang berbeda per blok. Karena blok = kelas, prediksinya terbalik (acc 0,18, jauh di bawah
+  0,5 untuk dua kelas). Sejalan dengan diagnostik sidik blok Penjaga Data.
+- **Suara.** Suara saja condong menebak satu kelas (acc 0,56 tetapi F1 0,36). Menambahkan suara
+  ke getaran justru menurunkan F1, jadi untuk sesi ini suara lebih banyak membawa ciri blok
+  daripada ciri sumbatan.
 
-## Hasil 3 seed konfigurasi akhir (S1, `--modal imu`)
+## Hasil 3 seed konfigurasi akhir (S1, getaran, lr 3e-4, 60 epoch, dropout 0,3)
 
-| Seed | val acc | val F1-makro |
-|---|---|---|
-| 1 | 0,582 | 0,575 |
-| 2 | 0,610 | 0,604 |
-| 3 | 0,628 | 0,608 |
-| **rerata ± sd** | **0,606 ± 0,023** | **0,596 ± 0,018** |
+| Seed | val acc | val F1-makro | latensi CPU b=1 (ms) |
+|---|---|---|---|
+| 1 | 0,610 | 0,608 | 0,60 |
+| 2 | 0,606 | 0,604 | 0,80 |
+| 3 | 0,617 | 0,606 | 0,61 |
+| **rerata ± sd** | **0,611 ± 0,005** | **0,606 ± 0,002** | ≈ 0,7 |
 
-Latensi CPU laptop sekitar 0,5–1,0 ms per jendela (batch 1); model punya 9.907 parameter. Ukuran
-ONNX belum terukur karena paket `onnx` belum terpasang (`pip install onnx`; skrip otomatis
-menulis `onnx_kb` setelah paket ada).
+Ukuran ONNX 40 KB (`results/122450042/cnn_imu.onnx`, tidak di-commit; dibuat ulang oleh `run.py`),
+9.907 parameter. Pembanding pada split yang sama (`reports/hasil_komparasi.md`): RNN 0,403 ± 0,014,
+Random Forest statistik + FFT 0,396 ± 0,007.
+
+## Analisis kesalahan (seed 3)
+
+- Matriks kebingungan validasi (baris = benar 0 %/50 %, kolom = prediksi): [[111, 47], [61, 63]].
+  Kesalahan kurang lebih simetris; tidak ada kelas yang ditebak terus-menerus.
+- Per daya pompa, akurasi jendela: 150 → 0,79; 200 → 0,47; 255 → 0,56. Pada daya rendah getaran
+  sumbatan paling mudah dibedakan; pada daya 200 model setara tebakan acak.
+- Bila jendela dalam satu kondisi (20 detik) di-voting, 13 dari 22 kondisi validasi benar. Ini
+  relevan untuk purwarupa, yang memutuskan dari beberapa detik berturut-turut, bukan satu jendela.
 
 ## Keterbatasan
 
@@ -70,3 +99,5 @@ menulis `onnx_kb` setelah paket ada).
   terlihat saat evaluasi `--final` oleh Penjaga Data.
 - Hanya dua ulangan blok per tingkat sumbatan, sehingga perbedaan klem/posisi sensor antar-blok
   masih bisa tercampur dengan efek sumbatan.
+- Pemotong CNN membuang jendela yang IMU-nya bolong (Wi-Fi), sehingga n_val CNN (282) lebih kecil
+  dari jalur lain (373). Perbandingan antar-jalur tidak memakai himpunan jendela yang persis sama.

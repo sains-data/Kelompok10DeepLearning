@@ -1,10 +1,11 @@
 """Satu perintah reproduksi tim 10.
 
-    python run_all.py [--seeds 1 2 3] [--hanya <nim> ...] [--dengan-baseline]
+    python run_all.py [--seeds 1 2 3] [--hanya <nim> ...] [--tanpa-pembanding]
 
 Prasyarat: arsip sesi meja diekstrak ke ``data/sesi-20261117-074827/`` (lihat README).
-Menjalankan ``models/<nim>/run.py --seed s`` setiap anggota untuk tiap seed. Setelah tiap run,
-``results/<nim>/metrics.json`` dibaca dan disalin ke ``results/<nim>/metrics_s<seed>.json``,
+Menjalankan pembanding non-DL (``src/protokol/baseline_rf.py``, Random Forest statistik + FFT)
+dan ``models/<nim>/run.py --seed s`` setiap anggota untuk tiap seed. Setelah tiap run,
+``results/<nim>/metrics.json`` dibaca dan disalin ke ``results/run_all/<nim>_s<seed>.json``,
 lalu ``reports/hasil_komparasi.md`` dirakit: satu baris per run dan ringkasan rerata ± simpangan
 baku F1-makro per jalur. Jalur yang gagal dicatat di tabel dan tidak menghentikan jalur lain.
 ``--final`` sengaja tidak disediakan: pada Sprint 2 data uji tidak boleh disentuh (PROTOKOL.md).
@@ -43,7 +44,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--hanya", nargs="*", default=None, help="NIM tertentu saja")
-    ap.add_argument("--dengan-baseline", action="store_true", help="baseline starter (butuh data.muat() tanpa argumen)")
+    ap.add_argument("--tanpa-pembanding", action="store_true", help="lewati pembanding non-DL Random Forest")
     a = ap.parse_args()
 
     if not (SESI / "label.csv").exists():
@@ -52,21 +53,20 @@ def main() -> None:
     anggota = sorted(p.name for p in (AKAR / "models").iterdir()
                      if p.is_dir() and (p / "run.py").exists() and p.name != "TEMPLATE"
                      and (a.hanya is None or p.name in a.hanya))
+    jalur = [] if a.tanpa_pembanding else [("baseline", [sys.executable, "-m", "src.protokol.baseline_rf"])]
+    jalur += [(nim, [sys.executable, str(AKAR / "models" / nim / "run.py")]) for nim in anggota]
+    simpan = AKAR / "results" / "run_all"
+    simpan.mkdir(parents=True, exist_ok=True)
     baris: list[dict] = []
-    if a.dengan_baseline:
-        ok, galat = jalankan([sys.executable, "-m", "src.common.baseline", "--seed", str(a.seeds[0])])
-        baris.append({"nim": "baseline", "seed": a.seeds[0], "ok": ok, "galat": galat,
-                      "hasil": baca_metrik("baseline") if ok else None})
-
-    for nim in anggota:
+    for nim, perintah in jalur:
         for s in a.seeds:
             t0 = time.time()
-            ok, galat = jalankan([sys.executable, str(AKAR / "models" / nim / "run.py"), "--seed", str(s)])
+            ok, galat = jalankan(perintah + ["--seed", str(s)])
             hasil = baca_metrik(nim) if ok else None
             if hasil is not None and hasil.get("seed") != s:      # metrics.json basi dari run lain
                 ok, galat, hasil = False, "metrics.json tidak diperbarui oleh run ini", None
             if hasil is not None:
-                shutil.copy(AKAR / "results" / nim / "metrics.json", AKAR / "results" / nim / f"metrics_s{s}.json")
+                shutil.copy(AKAR / "results" / nim / "metrics.json", simpan / f"{nim}_s{s}.json")
             baris.append({"nim": nim, "seed": s, "ok": ok, "galat": galat, "hasil": hasil,
                           "durasi": time.time() - t0})
 
