@@ -1,19 +1,13 @@
 {
   "metrik": {
-    "val_acc": 0.692105,
-    "val_macro_f1": 0.692086
+    "val_acc": 0.673469,
+    "val_macro_f1": 0.660668
   },
-  "eksperimen": {
-    "split": "S1",
-    "modalitas": "X2",
-    "daya": "D0",
-    "val_macro_f1_nondl_1nn": 0.496513
-  },
-  "seed": 3,
-  "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
+  "seed": 1,
+  "data_hash": "f40b6c7f0092a8efdc5439405c12b4f588adec8ac0ed70ccc937f10491e16aae",
   "perangkat": "cpu laptop",
   "model": "rnn",
-  "n_val": 380,
-  "n_test": 0,
-  "durasi_detik": 46.75
+  "n_val": 98,
+  "n_test": 214,
+  "durasi_detik": 3.98
 }
