@@ -1,0 +1,15 @@
+{
+  "split": "S1",
+  "modal": "gabung",
+  "buang_dc": true,
+  "epoch": 30,
+  "lr": 0.001,
+  "batch": 32,
+  "seed": 1,
+  "val_macro_f1": 0.398445,
+  "durasi_detik": 13.44,
+  "latensi_ms_cpu_b1": 1.707,
+  "parameter": 33619,
+  "onnx_kb": null,
+  "onnx_galat": "OnnxExporterError: Module onnx is not installed!"
+}

@@ -1,0 +1,21 @@
+{
+  "metrik": {
+    "val_acc": 0.609929,
+    "val_macro_f1": 0.604175
+  },
+  "eksperimen": {
+    "split": "S1",
+    "modal": "imu",
+    "buang_dc": true,
+    "epoch": 30,
+    "lr": 0.001,
+    "batch": 32
+  },
+  "seed": 2,
+  "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
+  "perangkat": "cpu laptop",
+  "model": "cnn",
+  "n_val": 282,
+  "n_test": 0,
+  "durasi_detik": 4.37
+}
