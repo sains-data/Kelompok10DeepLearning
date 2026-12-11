@@ -1,4 +1,57 @@
-# Capstone Deep Learning — starter tim
+# Tim 10 — Diagnosis sumbatan pompa dari getaran dan suara
+
+Capstone Deep Learning, Ruang Cerdas Meja 5 Volt (Sains Data ITERA), pembimbing Christyan Tamaro Nadeak.
+
+**Pertanyaan.** Dapatkah tingkat sumbatan selang pompa (0 %, 50 %, 90 %) dikenali dari getaran badan
+pompa (MPU6050, 6 kanal, 400 Hz) dan suara (16 kHz) dalam jendela 1 detik? Purwarupanya mematikan
+pompa bila sumbatan berat terdeteksi beberapa detik berturut-turut.
+
+**Data.** Satu sesi meja 17 Nov 2026 (`sesi-20261117-074827`): 72 kondisi = 2 ulangan blok × 3 blok ×
+12 kondisi (daya pompa 150/200/255 × 4 ulangan), 20 detik per kondisi. Setiap blok memakai satu
+tingkat sumbatan. Protokol evaluasi ada di [`src/protokol/PROTOKOL.md`](src/protokol/PROTOKOL.md)
+(split S1: blok 3 ditahan sebagai uji, ulangan blok 1 latih, ulangan blok 2 validasi).
+
+## Reproduksi dari nol
+
+```bash
+git clone https://github.com/sains-data/Kelompok10DeepLearning.git
+cd Kelompok10DeepLearning
+python -m venv .venv && .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Unduh arsip sesi dari Workbench (Meja 5 Volt → Data meja → **17 Nov 2026, 07.48–08.30 ·
+Eksperimen · tim 10**, berkas `tim10_sesi-20261117-074827.tar.gz`, 211,5 MB), lalu ekstrak ke `data/`:
+
+```bash
+tar -xzf tim10_sesi-20261117-074827.tar.gz -C data/
+# hasilnya: data/sesi-20261117-074827/{label.csv, imu.csv, audio/, ...}
+```
+
+Satu perintah untuk semua jalur dan pembanding non-DL (3 seed, ±3 menit CPU):
+
+```bash
+python run_all.py --seeds 1 2 3
+```
+
+Tabel hasil dibangkitkan ke [`reports/hasil_komparasi.md`](reports/hasil_komparasi.md), salinan
+`metrics.json` per seed ke `results/run_all/`. Data uji (blok 3) hanya dievaluasi sekali oleh
+Penjaga Data pada sprint terakhir.
+
+## Hasil sementara (validasi S1, F1-makro, 3 seed)
+
+| Jalur | Anggota | val F1-makro | Catatan |
+|---|---|---|---|
+| CNN getaran (Conv1d) | 122450042 | 0,606 ± 0,002 | 9,9 ribu parameter, ONNX 40 KB, ±0,7 ms/jendela CPU |
+| RNN (BiGRU) | 123450012 | 0,403 ± 0,014 | getaran + log-mel |
+| Random Forest statistik + FFT (non-DL) | pembanding | 0,396 ± 0,007 | |
+
+Validasi S1 hanya memuat kelas 0 % dan 50 % karena seluruh kelas 90 % berada di blok uji. Angka
+terbaru selalu ada di `reports/hasil_komparasi.md`; rincian tiap jalur ada di `models/<nim>/catatan.md`.
+
+---
+
+# Capstone Deep Learning — panduan starter
 
 Template repositori tim untuk **Capstone Deep Learning: Satu Kasus, Lima Keluarga Model**
 (Program Studi Sains Data ITERA, Data Science Workbench). Satu tim = satu repositori yang
