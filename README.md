@@ -42,12 +42,34 @@ Penjaga Data pada sprint terakhir.
 
 | Jalur | Anggota | val F1-makro | Catatan |
 |---|---|---|---|
-| CNN getaran (Conv1d) | 122450042 | 0,606 ± 0,002 | 9,9 ribu parameter, ONNX 40 KB, ±0,7 ms/jendela CPU |
-| RNN (BiGRU) | 123450012 | 0,403 ± 0,014 | getaran + log-mel |
-| Random Forest statistik + FFT (non-DL) | pembanding | 0,396 ± 0,007 | |
+| CNN getaran (Conv1d) | 122450042 | 0,6107 ± 0,0139 (awal: 0,606 ± 0,002) | 9,9 ribu parameter, ONNX `61,13 KB` (40 KB PyTorch 2.5), latensi CPU `0,198 ms` |
+| Denoising Autoencoder (Conv1d IMU) | 123450093 | 0,5528 ± 0,0122 | 46,0 ribu parameter, getaran buang-DC + galat rekonstruksi, ONNX `235,8 KB`, `0,41–0,52 ms` |
+| RNN (BiGRU) | 123450012 | 0,3916 ± 0,0117 (`X0`) / 0,7029 ± 0,0107 (`X2`) | `X0` gabung pada `run_all.py`; `X2` audio saja pada catatan individu |
+| Random Forest statistik + FFT (non-DL) | pembanding | 0,3983 ± 0,0057 | 72 fitur statistik + FFT (`n_val = 373`) |
 
 Validasi S1 hanya memuat kelas 0 % dan 50 % karena seluruh kelas 90 % berada di blok uji. Angka
 terbaru selalu ada di `reports/hasil_komparasi.md`; rincian tiap jalur ada di `models/<nim>/catatan.md`.
+
+## Purwarupa B-min (`inferensi.py`)
+
+Satu perintah untuk mengekspor/memuat ONNX, mengukur ukuran dan latensi CPU satu jendela, lalu menjalankan 5 contoh inferensi dari validasi S1 (`ulangan_blok == 2`, bukan blok uji 3):
+
+```bash
+python inferensi.py
+```
+
+- **Jalur terpilih:** `results/purwarupa/cnn_imu.onnx` (CNN getaran, `122450042`) — dipilih berdasarkan kombinasi **F1-makro S1 tertinggi pada `run_all.py`** (`0,6107 ± 0,0139` vs AE `0,5528 ± 0,0122`, RNN `X0` `0,3916 ± 0,0117`, RF `0,3983 ± 0,0057`), **ukuran ONNX paling ringkas** (`61,13 KB` tunggal dengan PyTorch 2.15; 40 KB di PyTorch 2.5), serta **latensi CPU tercepat** (`0,198 ms` mean / `0,196 ms` median pada `onnxruntime` CPU, dibanding `ae_imu.onnx` `235,76 KB`, `0,524 ms` mean).
+- **Contoh inferensi validasi S1 (`ulangan_blok == 2`):**
+
+| Indeks Val | Kondisi | Blok/UB | PWM | Label Asli | Prediksi | Prob | Aksi Purwarupa |
+|---:|---:|---|---:|---|---|---:|---|
+| 169 | #51 | b2/ub2 | 150 | 0% | 0% | 0.7911 | NORMAL (0%) |
+| 192 | #52 | b2/ub2 | 255 | 0% | 0% | 0.8158 | NORMAL (0%) |
+| 40 | #39 | b1/ub2 | 150 | 50% | 50% | 0.7328 | PERINGATAN_SEDANG (50%) |
+| 100 | #46 | b1/ub2 | 200 | 50% | 0% | 0.6617 | NORMAL (0%) |
+| 64 | #44 | b1/ub2 | 255 | 50% | 0% | 0.6189 | NORMAL (0%) |
+
+> **Catatan L3 / Batas Purwarupa:** Validasi `S1` hanya menguji kelas `0%` dan `50%` (seluruh kelas `90%` ditahan di `blok == 3` untuk `--final`), dan `imu.csv` sesi 17 Nov 2026 hanya merekam sensor di posisi kipas (`imu == 'k'`). Purwarupa ini berstatus diagnostik B-min dan belum layak menggantikan sensor pompa terkalibrasi di lapangan.
 
 ---
 

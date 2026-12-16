@@ -1,13 +1,13 @@
 {
   "metrik": {
     "val_acc": 0.407507,
-    "val_macro_f1": 0.387138
+    "val_macro_f1": 0.380413
   },
   "eksperimen": {
     "split": "S1",
     "modalitas": "X0",
     "daya": "D0",
-    "val_macro_f1_nondl_1nn": 0.38743
+    "val_macro_f1_nondl_1nn": 0.389152
   },
   "seed": 3,
   "data_hash": "18927fddda9a8aadcdd2422a792f3dd7",
@@ -15,5 +15,5 @@
   "model": "rnn",
   "n_val": 373,
   "n_test": 0,
-  "durasi_detik": 20.52
+  "durasi_detik": 47.84
 }

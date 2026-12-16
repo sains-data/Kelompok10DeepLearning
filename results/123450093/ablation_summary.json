@@ -1,0 +1,1612 @@
+{
+  "ablation_split": [
+    {
+      "nama": "split_S0_gabung",
+      "split": "S0",
+      "modal": "gabung",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 161,
+      "val_acc": 0.677019,
+      "val_macro_f1": 0.675504,
+      "loss_rek": 1.21618,
+      "durasi_s": 40.29,
+      "cm": [
+        [
+          60,
+          21,
+          0
+        ],
+        [
+          31,
+          49,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "split_S0_imu",
+      "split": "S0",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 161,
+      "val_acc": 0.521739,
+      "val_macro_f1": 0.504536,
+      "loss_rek": 0.83169,
+      "durasi_s": 27.43,
+      "cm": [
+        [
+          57,
+          24,
+          0
+        ],
+        [
+          53,
+          27,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "split_S0_audio",
+      "split": "S0",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 161,
+      "val_acc": 0.819876,
+      "val_macro_f1": 0.819876,
+      "loss_rek": 0.57237,
+      "durasi_s": 12.79,
+      "cm": [
+        [
+          66,
+          15,
+          0
+        ],
+        [
+          14,
+          66,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "split_S1_gabung",
+      "split": "S1",
+      "modal": "gabung",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.495979,
+      "val_macro_f1": 0.400281,
+      "loss_rek": 1.55957,
+      "durasi_s": 24.27,
+      "cm": [
+        [
+          167,
+          15,
+          0
+        ],
+        [
+          173,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "split_S1_imu",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.58445,
+      "val_macro_f1": 0.578033,
+      "loss_rek": 0.95888,
+      "durasi_s": 18.64,
+      "cm": [
+        [
+          132,
+          50,
+          0
+        ],
+        [
+          105,
+          86,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "split_S1_audio",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.522788,
+      "val_macro_f1": 0.403146,
+      "loss_rek": 0.57894,
+      "durasi_s": 9.44,
+      "cm": [
+        [
+          181,
+          1,
+          0
+        ],
+        [
+          177,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "tuning": [
+    {
+      "nama": "tune_imu_z16_d0.15_n0.0",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.15,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.522788,
+      "val_macro_f1": 0.520967,
+      "loss_rek": 0.96235,
+      "durasi_s": 16.77,
+      "cm": [
+        [
+          109,
+          73,
+          0
+        ],
+        [
+          105,
+          86,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z16_d0.15_n0.05",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.15,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.565684,
+      "val_macro_f1": 0.565431,
+      "loss_rek": 0.96443,
+      "durasi_s": 18.68,
+      "cm": [
+        [
+          110,
+          72,
+          0
+        ],
+        [
+          90,
+          101,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z16_d0.3_n0.0",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.563003,
+      "val_macro_f1": 0.555007,
+      "loss_rek": 0.96702,
+      "durasi_s": 15.64,
+      "cm": [
+        [
+          130,
+          52,
+          0
+        ],
+        [
+          111,
+          80,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z16_d0.3_n0.05",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.58445,
+      "val_macro_f1": 0.573412,
+      "loss_rek": 0.96724,
+      "durasi_s": 19.03,
+      "cm": [
+        [
+          139,
+          43,
+          0
+        ],
+        [
+          112,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z24_d0.15_n0.0",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.15,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.546917,
+      "val_macro_f1": 0.545033,
+      "loss_rek": 0.95515,
+      "durasi_s": 16.21,
+      "cm": [
+        [
+          114,
+          68,
+          0
+        ],
+        [
+          101,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z24_d0.15_n0.05",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.15,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.549598,
+      "val_macro_f1": 0.544089,
+      "loss_rek": 0.95443,
+      "durasi_s": 19.21,
+      "cm": [
+        [
+          123,
+          59,
+          0
+        ],
+        [
+          109,
+          82,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z24_d0.3_n0.0",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.3,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.549598,
+      "val_macro_f1": 0.538828,
+      "loss_rek": 0.95752,
+      "durasi_s": 15.86,
+      "cm": [
+        [
+          131,
+          51,
+          0
+        ],
+        [
+          117,
+          74,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_imu_z24_d0.3_n0.05",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.544236,
+      "val_macro_f1": 0.540187,
+      "loss_rek": 0.95863,
+      "durasi_s": 19.09,
+      "cm": [
+        [
+          119,
+          63,
+          0
+        ],
+        [
+          107,
+          84,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z16_d0.15_n0.0",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.15,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.50134,
+      "val_macro_f1": 0.387163,
+      "loss_rek": 0.57746,
+      "durasi_s": 7.69,
+      "cm": [
+        [
+          174,
+          8,
+          0
+        ],
+        [
+          178,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z16_d0.15_n0.05",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.15,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.504021,
+      "val_macro_f1": 0.381526,
+      "loss_rek": 0.58146,
+      "durasi_s": 8.01,
+      "cm": [
+        [
+          177,
+          5,
+          0
+        ],
+        [
+          180,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z16_d0.3_n0.0",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.487936,
+      "val_macro_f1": 0.332487,
+      "loss_rek": 0.58817,
+      "durasi_s": 8.22,
+      "cm": [
+        [
+          181,
+          1,
+          0
+        ],
+        [
+          190,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z16_d0.3_n0.05",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.514745,
+      "val_macro_f1": 0.383696,
+      "loss_rek": 0.58541,
+      "durasi_s": 8.9,
+      "cm": [
+        [
+          182,
+          0,
+          0
+        ],
+        [
+          181,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z24_d0.15_n0.0",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.15,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.530831,
+      "val_macro_f1": 0.468206,
+      "loss_rek": 0.55254,
+      "durasi_s": 9.13,
+      "cm": [
+        [
+          163,
+          19,
+          0
+        ],
+        [
+          156,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z24_d0.15_n0.05",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.15,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.469169,
+      "val_macro_f1": 0.351293,
+      "loss_rek": 0.55942,
+      "durasi_s": 8.78,
+      "cm": [
+        [
+          167,
+          15,
+          0
+        ],
+        [
+          183,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z24_d0.3_n0.0",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.3,
+      "noise": 0.0,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.504021,
+      "val_macro_f1": 0.373985,
+      "loss_rek": 0.56831,
+      "durasi_s": 8.13,
+      "cm": [
+        [
+          179,
+          3,
+          0
+        ],
+        [
+          182,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_audio_z24_d0.3_n0.05",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.579088,
+      "val_macro_f1": 0.502933,
+      "loss_rek": 0.58631,
+      "durasi_s": 9.04,
+      "cm": [
+        [
+          181,
+          1,
+          0
+        ],
+        [
+          156,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_gabung_z16_d0.25_n0.05",
+      "split": "S1",
+      "modal": "gabung",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.544236,
+      "val_macro_f1": 0.473164,
+      "loss_rek": 1.56735,
+      "durasi_s": 27.23,
+      "cm": [
+        [
+          170,
+          12,
+          0
+        ],
+        [
+          158,
+          33,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tune_gabung_z24_d0.25_n0.05",
+      "split": "S1",
+      "modal": "gabung",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.25,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.495979,
+      "val_macro_f1": 0.400281,
+      "loss_rek": 1.55957,
+      "durasi_s": 26.48,
+      "cm": [
+        [
+          167,
+          15,
+          0
+        ],
+        [
+          173,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "ablation_desain": [
+    {
+      "nama": "ref_D0",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.58445,
+      "val_macro_f1": 0.573412,
+      "loss_rek": 0.96724,
+      "durasi_s": 20.02,
+      "cm": [
+        [
+          139,
+          43,
+          0
+        ],
+        [
+          112,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "daya_D1_255",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D1",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 131,
+      "val_acc": 0.48855,
+      "val_macro_f1": 0.470787,
+      "loss_rek": 0.98341,
+      "durasi_s": 6.37,
+      "cm": [
+        [
+          44,
+          21,
+          0
+        ],
+        [
+          46,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "tanpa_error_rek",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": false,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.544236,
+      "val_macro_f1": 0.531712,
+      "loss_rek": 0.96738,
+      "durasi_s": 18.9,
+      "cm": [
+        [
+          132,
+          50,
+          0
+        ],
+        [
+          120,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "finetune_encoder",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": true,
+      "n_val": 373,
+      "val_acc": 0.536193,
+      "val_macro_f1": 0.508856,
+      "loss_rek": 0.96724,
+      "durasi_s": 48.39,
+      "cm": [
+        [
+          144,
+          38,
+          0
+        ],
+        [
+          135,
+          56,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "buang_dc_audio_true",
+      "split": "S1",
+      "modal": "audio",
+      "daya": "D0",
+      "buang_dc_imu": true,
+      "buang_dc_audio": true,
+      "seed": 1,
+      "latent": 24,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.522788,
+      "val_macro_f1": 0.410146,
+      "loss_rek": 0.56074,
+      "durasi_s": 9.96,
+      "cm": [
+        [
+          179,
+          3,
+          0
+        ],
+        [
+          175,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "nama": "imu_tanpa_buang_dc",
+      "split": "S1",
+      "modal": "imu",
+      "daya": "D0",
+      "buang_dc_imu": false,
+      "buang_dc_audio": false,
+      "seed": 1,
+      "latent": 16,
+      "dropout": 0.3,
+      "noise": 0.05,
+      "lr_ae": 0.002,
+      "lr_cls": 0.003,
+      "epoch_ae": 35,
+      "epoch_cls": 60,
+      "pakai_error_rek": true,
+      "finetune": false,
+      "n_val": 373,
+      "val_acc": 0.50134,
+      "val_macro_f1": 0.400467,
+      "loss_rek": 0.90966,
+      "durasi_s": 18.44,
+      "cm": [
+        [
+          170,
+          12,
+          0
+        ],
+        [
+          174,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "kandidat_3seed": [
+    {
+      "konfig": {
+        "modal": "imu",
+        "latent": 16,
+        "dropout": 0.3,
+        "noise": 0.05
+      },
+      "mean_f1": 0.535472,
+      "std_f1": 0.033384,
+      "mean_acc": 0.551385,
+      "std_acc": 0.032209,
+      "runs": [
+        {
+          "nama": "top_imu_z16_d0.3_n0.05_s1",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 1,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.58445,
+          "val_macro_f1": 0.573412,
+          "loss_rek": 0.96724,
+          "durasi_s": 19.09,
+          "cm": [
+            [
+              139,
+              43,
+              0
+            ],
+            [
+              112,
+              79,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.3_n0.05_s2",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 2,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.520107,
+          "val_macro_f1": 0.510596,
+          "loss_rek": 0.97103,
+          "durasi_s": 18.9,
+          "cm": [
+            [
+              123,
+              59,
+              0
+            ],
+            [
+              120,
+              71,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.3_n0.05_s3",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 3,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.549598,
+          "val_macro_f1": 0.522407,
+          "loss_rek": 0.99013,
+          "durasi_s": 18.73,
+          "cm": [
+            [
+              147,
+              35,
+              0
+            ],
+            [
+              133,
+              58,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "konfig": {
+        "modal": "imu",
+        "latent": 16,
+        "dropout": 0.15,
+        "noise": 0.05
+      },
+      "mean_f1": 0.552804,
+      "std_f1": 0.012226,
+      "mean_acc": 0.559428,
+      "std_acc": 0.005581,
+      "runs": [
+        {
+          "nama": "top_imu_z16_d0.15_n0.05_s1",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 1,
+          "latent": 16,
+          "dropout": 0.15,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.565684,
+          "val_macro_f1": 0.565431,
+          "loss_rek": 0.96443,
+          "durasi_s": 18.44,
+          "cm": [
+            [
+              110,
+              72,
+              0
+            ],
+            [
+              90,
+              101,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.15_n0.05_s2",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 2,
+          "latent": 16,
+          "dropout": 0.15,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.557641,
+          "val_macro_f1": 0.55196,
+          "loss_rek": 0.96511,
+          "durasi_s": 19.14,
+          "cm": [
+            [
+              125,
+              57,
+              0
+            ],
+            [
+              108,
+              83,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.15_n0.05_s3",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 3,
+          "latent": 16,
+          "dropout": 0.15,
+          "noise": 0.05,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.55496,
+          "val_macro_f1": 0.541022,
+          "loss_rek": 0.98199,
+          "durasi_s": 18.81,
+          "cm": [
+            [
+              136,
+              46,
+              0
+            ],
+            [
+              120,
+              71,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "konfig": {
+        "modal": "imu",
+        "latent": 16,
+        "dropout": 0.3,
+        "noise": 0.0
+      },
+      "mean_f1": 0.540998,
+      "std_f1": 0.013347,
+      "mean_acc": 0.558535,
+      "std_acc": 0.005581,
+      "runs": [
+        {
+          "nama": "top_imu_z16_d0.3_n0.0_s1",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 1,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.0,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.563003,
+          "val_macro_f1": 0.555007,
+          "loss_rek": 0.96702,
+          "durasi_s": 16.27,
+          "cm": [
+            [
+              130,
+              52,
+              0
+            ],
+            [
+              111,
+              80,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.3_n0.0_s2",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 2,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.0,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.552279,
+          "val_macro_f1": 0.539557,
+          "loss_rek": 0.97672,
+          "durasi_s": 16.27,
+          "cm": [
+            [
+              134,
+              48,
+              0
+            ],
+            [
+              119,
+              72,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "nama": "top_imu_z16_d0.3_n0.0_s3",
+          "split": "S1",
+          "modal": "imu",
+          "daya": "D0",
+          "buang_dc_imu": true,
+          "buang_dc_audio": false,
+          "seed": 3,
+          "latent": 16,
+          "dropout": 0.3,
+          "noise": 0.0,
+          "lr_ae": 0.002,
+          "lr_cls": 0.003,
+          "epoch_ae": 35,
+          "epoch_cls": 60,
+          "pakai_error_rek": true,
+          "finetune": false,
+          "n_val": 373,
+          "val_acc": 0.560322,
+          "val_macro_f1": 0.52843,
+          "loss_rek": 0.98851,
+          "durasi_s": 16.01,
+          "cm": [
+            [
+              153,
+              29,
+              0
+            ],
+            [
+              135,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

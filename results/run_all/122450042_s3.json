@@ -1,7 +1,7 @@
 {
   "metrik": {
-    "val_acc": 0.617021,
-    "val_macro_f1": 0.605594
+    "val_acc": 0.634752,
+    "val_macro_f1": 0.624316
   },
   "eksperimen": {
     "split": "S1",
@@ -19,5 +19,5 @@
   "model": "cnn",
   "n_val": 282,
   "n_test": 0,
-  "durasi_detik": 6.62
+  "durasi_detik": 17.53
 }
