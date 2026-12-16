@@ -44,6 +44,7 @@ Penjaga Data pada sprint terakhir.
 |---|---|---|---|
 | CNN getaran (Conv1d) | 122450042 | 0,606 ± 0,002 | 9,9 ribu parameter, ONNX 40 KB, ±0,7 ms/jendela CPU |
 | RNN (BiGRU) | 123450012 | 0,403 ± 0,014 | getaran + log-mel |
+| Autoencoder getaran + regresi logistik | 123450093 (dikerjakan 122450042) | 0,499 ± 0,025 | laten 16 dimensi, tanpa penyetelan |
 | Random Forest statistik + FFT (non-DL) | pembanding | 0,396 ± 0,007 | |
 
 Validasi S1 hanya memuat kelas 0 % dan 50 % karena seluruh kelas 90 % berada di blok uji. Angka

@@ -1,0 +1,19 @@
+{
+  "split": "S1",
+  "modal": "imu",
+  "buang_dc": true,
+  "laten": 16,
+  "epoch": 40,
+  "lr": 0.001,
+  "batch": 32,
+  "penaksir": "logreg",
+  "dikerjakan_oleh": "122450042",
+  "seed": 3,
+  "val_macro_f1": 0.471964,
+  "galat_rekonstruksi_latih": 0.8942,
+  "galat_rekonstruksi_val_per_kelas": {
+    "0": 0.9626,
+    "1": 1.1231
+  },
+  "parameter": 67830
+}
