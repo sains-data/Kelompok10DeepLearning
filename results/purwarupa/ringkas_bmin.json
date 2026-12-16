@@ -1,0 +1,80 @@
+{
+  "model_terpilih": {
+    "jalur": "cnn (122450042)",
+    "alasan": "F1-makro S1 tertinggi pada skrip reproduksi standar run_all.py (0,6059 ± 0,0019 vs AE 0,5528 ± 0,0122) sekaligus ukuran ONNX paling ringkas dan latensi CPU < 1 ms per jendela.",
+    "berkas": "results/purwarupa/cnn_imu.onnx",
+    "ukuran_kb": 61.13,
+    "latensi_mean_ms": 0.198,
+    "latensi_median_ms": 0.196
+  },
+  "pembanding_ae": {
+    "jalur": "ae (123450093)",
+    "berkas": "results/123450093/ae_imu.onnx",
+    "ukuran_kb": 235.76,
+    "latensi_mean_ms": 0.524,
+    "latensi_median_ms": 0.451
+  },
+  "contoh_inferensi_val_s1": [
+    {
+      "indeks_val": 169,
+      "kondisi_no": 51,
+      "blok": 2,
+      "ulangan_blok": 2,
+      "pwm": 150,
+      "label_asli": "0%",
+      "prediksi": "0%",
+      "prob_prediksi": 0.7911,
+      "aksi_purwarupa": "NORMAL (0%)",
+      "benar": true
+    },
+    {
+      "indeks_val": 192,
+      "kondisi_no": 52,
+      "blok": 2,
+      "ulangan_blok": 2,
+      "pwm": 255,
+      "label_asli": "0%",
+      "prediksi": "0%",
+      "prob_prediksi": 0.8158,
+      "aksi_purwarupa": "NORMAL (0%)",
+      "benar": true
+    },
+    {
+      "indeks_val": 40,
+      "kondisi_no": 39,
+      "blok": 1,
+      "ulangan_blok": 2,
+      "pwm": 150,
+      "label_asli": "50%",
+      "prediksi": "50%",
+      "prob_prediksi": 0.7328,
+      "aksi_purwarupa": "PERINGATAN_SEDANG (50%)",
+      "benar": true
+    },
+    {
+      "indeks_val": 100,
+      "kondisi_no": 46,
+      "blok": 1,
+      "ulangan_blok": 2,
+      "pwm": 200,
+      "label_asli": "50%",
+      "prediksi": "0%",
+      "prob_prediksi": 0.6617,
+      "aksi_purwarupa": "NORMAL (0%)",
+      "benar": false
+    },
+    {
+      "indeks_val": 64,
+      "kondisi_no": 44,
+      "blok": 1,
+      "ulangan_blok": 2,
+      "pwm": 255,
+      "label_asli": "50%",
+      "prediksi": "0%",
+      "prob_prediksi": 0.6189,
+      "aksi_purwarupa": "NORMAL (0%)",
+      "benar": false
+    }
+  ],
+  "catatan_l3": "Sampel berasal dari split validasi S1 (ulangan_blok=2, kelas 0% dan 50%); blok 3 (kelas 90%) belum disentuh. Data IMU hanya memiliki kanal kipas (imu='k')."
+}

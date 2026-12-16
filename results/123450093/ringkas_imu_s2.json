@@ -1,0 +1,38 @@
+{
+  "split": "S1",
+  "modal": "imu",
+  "daya": "D0",
+  "buang_dc_imu": true,
+  "buang_dc_audio": false,
+  "latent": 16,
+  "dropout": 0.15,
+  "noise": 0.05,
+  "pakai_error_rek": true,
+  "finetune": false,
+  "loss_rek_akhir": 0.96511,
+  "seed": 2,
+  "val_acc": 0.557641,
+  "val_macro_f1": 0.55196,
+  "durasi_detik": 24.05,
+  "matriks_kebingungan_val": [
+    [
+      125,
+      57,
+      0
+    ],
+    [
+      108,
+      83,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "parameter": 45979,
+  "latensi_pytorch_ms": 2.093,
+  "onnx_kb": 235.8,
+  "latensi_onnx_ms": 0.349
+}
