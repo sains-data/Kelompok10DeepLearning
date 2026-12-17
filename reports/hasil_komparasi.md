@@ -1,12 +1,12 @@
 # Hasil komparasi tim 10 (dibangkitkan `run_all.py`)
 
-Seed: 1, 2, 3. Metrik: F1-makro validasi pada split S1 (PROTOKOL.md). Data uji (blok 3) belum disentuh.
+Seed: 1, 2, 3. Metrik: F1-makro validasi pada split S1 (PROTOKOL.md). Data uji (blok 3) belum disentuh. Baris `baseline` (Random Forest statistik + FFT) adalah batas bawah: jalur DL dianggap berguna hanya bila F1-nya di atas baris ini. Ablation non-DL: `results/nondl_ablation/ablation.md`.
 
 ## Ringkasan per jalur
 
 | NIM | Model | n seed | val F1-makro (rerata ± sd) | val acc (rerata) | data_hash |
 |---|---|---|---|---|---|
-| baseline | random_forest_fft | 3 | 0.3983 ± 0.0057 | 0.5013 | `18927fddda9a8aadcdd2422a792f3dd7` |
+| baseline (batas bawah non-DL) | random_forest_fft | 3 | 0.3983 ± 0.0057 | 0.5013 | `18927fddda9a8aadcdd2422a792f3dd7` |
 | 122450042 | cnn | 3 | 0.6107 ± 0.0139 | 0.6158 | `18927fddda9a8aadcdd2422a792f3dd7` |
 | 123450012 | rnn | 3 | 0.3916 ± 0.0117 | 0.4701 | `18927fddda9a8aadcdd2422a792f3dd7` |
 | 123450093 | ae | 3 | 0.5528 ± 0.0122 | 0.5594 | `18927fddda9a8aadcdd2422a792f3dd7` |

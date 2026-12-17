@@ -76,7 +76,9 @@ def main() -> None:
 def tulis_laporan(baris: list[dict], seeds: list[int]) -> None:
     t = ["# Hasil komparasi tim 10 (dibangkitkan `run_all.py`)", "",
          f"Seed: {', '.join(map(str, seeds))}. Metrik: F1-makro validasi pada split S1 (PROTOKOL.md). "
-         "Data uji (blok 3) belum disentuh.", "",
+         "Data uji (blok 3) belum disentuh. Baris `baseline` (Random Forest statistik + FFT) adalah batas bawah: "
+         "jalur DL dianggap berguna hanya bila F1-nya di atas baris ini. Ablation non-DL: "
+         "`results/nondl_ablation/ablation.md`.", "",
          "## Ringkasan per jalur", "",
          "| NIM | Model | n seed | val F1-makro (rerata ± sd) | val acc (rerata) | data_hash |",
          "|---|---|---|---|---|---|"]
@@ -88,7 +90,8 @@ def tulis_laporan(baris: list[dict], seeds: list[int]) -> None:
         f1 = np.array([h["metrik"]["val_macro_f1"] for h in hs])
         acc = np.array([h["metrik"]["val_acc"] for h in hs])
         sd = f"{f1.std(ddof=1):.4f}" if len(f1) > 1 else "—"
-        t.append(f"| {nim} | {hs[0].get('model', '')} | {len(hs)} | {f1.mean():.4f} ± {sd} | {acc.mean():.4f} | "
+        nama = "baseline (batas bawah non-DL)" if nim == "baseline" else nim
+        t.append(f"| {nama} | {hs[0].get('model', '')} | {len(hs)} | {f1.mean():.4f} ± {sd} | {acc.mean():.4f} | "
                  f"`{hs[0].get('data_hash', '')}` |")
     t += ["", "## Semua run", "", "| NIM | seed | status | val F1-makro | val acc | n_val | durasi (s) | eksperimen |",
           "|---|---|---|---|---|---|---|---|"]
